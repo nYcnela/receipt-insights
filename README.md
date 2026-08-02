@@ -59,6 +59,21 @@ Health check:
 GET /
 ```
 
+## Docker with SplitTrack
+
+The service is included in SplitTrack's Compose stack. Ensure
+`receipt-insights/.env` contains `OPENAI_API_KEY`, then start the complete
+stack from the SplitTrack directory:
+
+```bash
+docker compose up -d --build
+```
+
+The API is exposed on `http://localhost:8000` by default and is also available
+to the SplitTrack backend at `http://receipt-insights:8000`. Docker will show
+the container as `receipt-insights-splittrack-api` and its image as
+`receipt-insights:splittrack-api`.
+
 ## Analyze Receipt
 
 Endpoint:
@@ -71,5 +86,4 @@ Parametry:
 
 - `files` - jedno lub wiele zdjęć paragonu wysyłanych jako `multipart/form-data`
 - `llm_type` - opcjonalny query parameter: `light` albo `heavy`
-
 
